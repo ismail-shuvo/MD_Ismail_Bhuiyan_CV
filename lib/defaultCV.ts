@@ -112,5 +112,11 @@ export const defaultCV: CVData = {
       link: "https://bup.edu.bd/"
     }
   ],
-  certifications: ["CCNA", "RHCSA", "RHCE", "MTCNA"]
+  certifications: [
+    "AWS Certified Solutions Architect – Associate",
+    "CCNA",
+    "RHCSA",
+    "RHCE",
+    "MTCNA"
+  ]
 }

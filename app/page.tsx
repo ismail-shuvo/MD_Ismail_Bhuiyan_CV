@@ -4,6 +4,7 @@ import Link from 'next/link'
 import PrintButton from '@/components/PrintButton'
 import GlitchName from '@/components/GlitchName'
 import FadeSection from '@/components/FadeSection'
+import SkillsGrid from '@/components/SkillsGrid'
 
 async function getCV(): Promise<CVData> {
   try {
@@ -33,86 +34,98 @@ export default async function Home() {
 
       <div style={{ maxWidth: '100%', margin: '0 auto', padding: '3rem 4rem 6rem' }}>
 
-        {/* Hero */}
-        <section className="animate-fade-up stagger-1" style={{ marginBottom: '4rem', paddingBottom: '3rem', borderBottom: '1px solid var(--border)', display: 'flex', gap: '3rem', alignItems: 'flex-start' }}>
-          
-          {/* Photo */}
-          <div style={{ flexShrink: 0 }}>
-            <img src="/profile.jpg" alt={cv.name}
-              style={{ width: 160, height: 160, borderRadius: '50%', objectFit: 'cover', border: '3px solid var(--accent-soft)', display: 'block' }} />
+        {/* Hero + Certifications */}
+        <section className="cv-hero animate-fade-up stagger-1">
+
+          {/* Introduction */}
+          <div className="cv-hero-main">
+            <div className="cv-hero-photo">
+              <img
+                src="/profile.jpg"
+                alt={cv.name}
+              />
+            </div>
+
+            <div className="cv-hero-content">
+              <p style={{ fontFamily: 'var(--font-mono)', fontSize: 13, color: 'var(--accent)', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: '1rem' }}>
+                CV / Résumé
+              </p>
+
+              <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(3rem, 6vw, 5rem)', lineHeight: 1.05, color: 'var(--ink)', marginBottom: '0.75rem' }}>
+                {cv.name}
+              </h1>
+
+              <p style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: 'clamp(1.2rem, 3vw, 1.8rem)', color: 'var(--accent)', marginBottom: '2rem' }}>
+                {cv.title}
+              </p>
+
+              <div className="cv-contact-grid">
+                {[
+                  { label: 'Email', value: cv.email, href: `mailto:${cv.email}` },
+                  { label: 'Phone', value: cv.phone, href: `tel:${cv.phone}` },
+                  { label: 'LinkedIn', value: 'linkedin.com/in/ismail-shuvo', href: cv.linkedin },
+                  { label: 'Location', value: cv.address, href: null },
+                ].map(item => (
+                  <div key={item.label}>
+                    <p style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-faint)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 2 }}>
+                      {item.label}
+                    </p>
+
+                    {item.href ? (
+                      <a href={item.href} style={{ fontSize: 13, color: 'var(--ink)', textDecoration: 'none', borderBottom: '1px solid var(--border)' }}>
+                        {item.value}
+                      </a>
+                    ) : (
+                      <p style={{ fontSize: 13, color: 'var(--ink)' }}>{item.value}</p>
+                    )}
+                  </div>
+                ))}
+              </div>
+
+              <p style={{ fontSize: 15, color: 'var(--ink-muted)', lineHeight: 1.8 }}>
+                {cv.about}
+              </p>
+            </div>
           </div>
 
-          {/* Text */}
-          <div style={{ flex: 1 }}>
-            <p style={{ fontFamily: 'var(--font-mono)', fontSize: 13, color: 'var(--accent)', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: '1rem' }}>
-              CV / Résumé
-            </p>
-            <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(3.5rem, 8vw, 6rem)', lineHeight: 1.05, color: 'var(--ink)', marginBottom: '0.75rem' }}>
-              {cv.name}
-            </h1>
-            <p style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: 'clamp(1.2rem, 3vw, 1.8rem)', color: 'var(--accent)', marginBottom: '2rem' }}>
-              {cv.title}
-            </p>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '1.5rem', marginBottom: '2rem' }}>
-              {[
-                { label: 'Email', value: cv.email, href: `mailto:${cv.email}` },
-                { label: 'Phone', value: cv.phone, href: `tel:${cv.phone}` },
-                { label: 'LinkedIn', value: 'linkedin.com/in/ismail-shuvo', href: cv.linkedin },
-                { label: 'Location', value: cv.address, href: null },
-              ].map(item => (
-                <div key={item.label}>
-                  <p style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-faint)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 2 }}>{item.label}</p>
-                  {item.href ? (
-                    <a href={item.href} style={{ fontSize: 13, color: 'var(--ink)', textDecoration: 'none', borderBottom: '1px solid var(--border)' }}>
-                      {item.value}
-                    </a>
-                  ) : (
-                    <p style={{ fontSize: 13, color: 'var(--ink)' }}>{item.value}</p>
-                  )}
+          {/* Certifications */}
+          <aside className="cv-hero-certifications">
+            <p className="cv-hero-certifications-title">Certifications</p>
+
+            <div className="cv-certification-list">
+              {cv.certifications.map((cert, i) => (
+                <div className="cv-certification-item" key={i}>
+                  {cert}
                 </div>
               ))}
             </div>
-            <p style={{ fontSize: 16, color: 'var(--ink-muted)', lineHeight: 1.8 }}>
-              {cv.about}
-            </p>
-          </div>
+          </aside>
+
         </section>
 
-        {/* Skills & Certifications */}
+        {/* Skills */}
         <FadeSection delay={0}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 1px minmax(0, 1fr)', gap: '0 3rem' }}>
-            <Section title="Skills" delay="stagger-2">
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                {cv.skills.map((skill, i) => {
-                  const [category, ...rest] = skill.split(': ')
-                  const items = rest.join(': ')
-                  return (
-                    <div key={i} style={{ fontSize: 13, color: 'var(--ink-muted)', lineHeight: 1.6 }}>
-                      <span style={{ fontWeight: 600, color: 'var(--ink)' }}>{category}:</span>{' '}{items}
-                    </div>
-                  )
-                })}
-              </div>
-            </Section>
+          <Section title="Skills" delay="stagger-2">
+            <SkillsGrid skills={cv.skills} />
+          </Section>
+        </FadeSection>
 
-            {/* Vertical divider */}
-            <div style={{ background: 'var(--border)', width: 1 }} />
-
-            <Section title="Certifications" delay="stagger-2">
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-                {cv.certifications.map((cert, i) => (
-                  <span key={i} style={{ background: 'var(--accent-soft)', color: 'var(--accent)', border: '1px solid #270081', borderRadius: 4, padding: '16px 40px', fontSize: 20, fontWeight: 500 }}>
-                    {cert}
-                  </span>
-                ))}
+        {/* Education */}
+        <FadeSection delay={100}>
+          <Section title="Education" delay="stagger-3">
+            {cv.education.map((edu, i) => (
+              <div key={i}>
+                <h3 style={{ fontSize: 15, fontWeight: 500, color: 'var(--ink)', marginBottom: 4 }}>{edu.degree}</h3>
+                <p style={{ fontSize: 13, color: 'var(--accent)', marginBottom: 2 }}>{edu.institution}</p>
+                <p style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--ink-faint)' }}>{edu.period} · {edu.location}</p>
               </div>
-            </Section>
-          </div>
+            ))}
+          </Section>
         </FadeSection>
 
         {/* Experience */}
-        <FadeSection delay={100}>
-          <Section title="Experience" delay="stagger-3">
+        <FadeSection delay={200}>
+          <Section title="Experience" delay="stagger-4">
             <div style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>
               {cv.experiences.map((exp, i) => (
                 <div key={i} style={{ display: 'grid', gridTemplateColumns: '3px 1fr', gap: '0 2rem' }}>
@@ -139,8 +152,8 @@ export default async function Home() {
         </FadeSection>
 
         {/* Projects */}
-        <FadeSection delay={200}>
-          <Section title="Projects" delay="stagger-4">
+        <FadeSection delay={300}>
+          <Section title="Projects" delay="stagger-5">
             <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
               {cv.projects.map((proj, i) => (
                 <div key={i} style={{ background: 'var(--paper-warm)', border: '1px solid var(--border)', borderRadius: 8, padding: '1.25rem 1.5rem' }}>
@@ -166,19 +179,6 @@ export default async function Home() {
                 </div>
               ))}
             </div>
-          </Section>
-        </FadeSection>
-
-        {/* Education */}
-        <FadeSection delay={300}>
-          <Section title="Education" delay="stagger-5">
-            {cv.education.map((edu, i) => (
-              <div key={i}>
-                <h3 style={{ fontSize: 15, fontWeight: 500, color: 'var(--ink)', marginBottom: 4 }}>{edu.degree}</h3>
-                <p style={{ fontSize: 13, color: 'var(--accent)', marginBottom: 2 }}>{edu.institution}</p>
-                <p style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--ink-faint)' }}>{edu.period} · {edu.location}</p>
-              </div>
-            ))}
           </Section>
         </FadeSection>
 
