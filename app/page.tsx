@@ -82,9 +82,10 @@ export default async function Home() {
                 ))}
               </div>
 
-              <p style={{ fontSize: 15, color: 'var(--ink-muted)', lineHeight: 1.8 }}>
-                {cv.about}
-              </p>
+              <div className="cv-professional-summary">
+                <h2>PROFESSIONAL SUMMARY</h2>
+                <p>{cv.about}</p>
+              </div>
             </div>
           </div>
 
@@ -158,13 +159,13 @@ export default async function Home() {
               {cv.projects.map((proj, i) => (
                 <div key={i} style={{ background: 'var(--paper-warm)', border: '1px solid var(--border)', borderRadius: 8, padding: '1.25rem 1.5rem' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 4, marginBottom: 4 }}>
-                    <h3 style={{ fontSize: 15, fontWeight: 500, color: 'var(--ink)' }}>{proj.title}</h3>
-                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--ink-faint)' }}>{proj.period}</span>
+                    <h3 style={{ fontSize: 20, fontWeight: 600, color: 'var(--ink)' }}>{proj.title}</h3>
+                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: 15, color: 'var(--ink-faint)' }}>{proj.period}</span>
                   </div>
-                  <p style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--accent)', marginBottom: 12 }}>{proj.description}</p>
+                  <p style={{ fontFamily: 'var(--font-mono)', fontSize: 15, color: 'var(--accent)', marginBottom: 14 }}>{proj.description}</p>
                   <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 5, marginBottom: proj.link ? 12 : 0 }}>
                     {proj.bullets.map((b, j) => (
-                      <li key={j} style={{ fontSize: 13, color: 'var(--ink-muted)', paddingLeft: 14, position: 'relative' }}>
+                      <li key={j} style={{ fontSize: 16, color: 'var(--ink-muted)', paddingLeft: 18, position: 'relative' }}>
                         <span style={{ position: 'absolute', left: 0, color: 'var(--accent)' }}>›</span>
                         {b}
                       </li>
@@ -172,7 +173,7 @@ export default async function Home() {
                   </ul>
                   {proj.link && (
                     <a href={proj.link} target="_blank" rel="noopener noreferrer"
-                      style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--accent)', textDecoration: 'none' }}>
+                      style={{ fontFamily: 'var(--font-mono)', fontSize: 15, color: 'var(--accent)', textDecoration: 'none' }}>
                       View project →
                     </a>
                   )}

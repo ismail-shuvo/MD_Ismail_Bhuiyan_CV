@@ -242,7 +242,7 @@ button.btn-secondary:hover {
 .cv-hero-main {
   display: flex;
   align-items: flex-start;
-  gap: 2rem;
+  gap: 3rem;
   min-width: 0;
 }
 
@@ -252,11 +252,12 @@ button.btn-secondary:hover {
 
 .cv-hero-photo img {
   display: block;
-  width: 140px;
-  height: 140px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 3px solid var(--accent-soft);
+  width: 230px;
+  height: auto;
+  border-radius: 8px;
+  object-fit: contain;
+  border: 1px solid #DCE4EC;
+  object-position: center;
 }
 
 .cv-hero-content {
@@ -326,6 +327,11 @@ button.btn-secondary:hover {
 }
 
 @media (max-width: 600px) {
+  .cv-hero-photo img {
+    width: 120px;
+    height: auto;
+  }
+
   .cv-hero-main {
     flex-direction: column;
   }
@@ -417,5 +423,64 @@ button.btn-secondary:hover {
 
   .cv-certification-item {
     box-shadow: none;
+  }
+}
+
+
+/* Readability improvements - larger typography */
+@media screen {
+  .skill-category-title {
+    font-size: 18px;
+  }
+
+  .skill-item {
+    font-size: 16px;
+  }
+
+  .cv-hero-certifications-title {
+    font-size: 17px;
+  }
+
+  .cv-certification-item {
+    font-size: 19px;
+  }
+
+  .tag {
+    font-size: 16px;
+  }
+
+  button.btn-primary {
+    font-size: 17px;
+  }
+
+  button.btn-secondary {
+    font-size: 16px;
+  }
+}
+
+
+/* Professional summary panel */
+@media screen {
+  .cv-professional-summary {
+    margin-top: 1.5rem;
+    padding: 24px;
+    background: #F1F5F9;
+    border-left: 3px solid #0F766E;
+    border-radius: 8px;
+  }
+
+  .cv-professional-summary h2 {
+    margin: 0 0 12px;
+    color: #172B4D;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  .cv-professional-summary p {
+    margin: 0;
+    color: #334155;
+    font-size: 16px;
+    line-height: 1.8;
   }
 }
